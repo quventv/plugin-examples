@@ -1,0 +1,13 @@
+{
+  "key": "authorhandle-pluginslug",
+  "version": "1.0.0",
+  "author": "authorhandle",
+  "protocol": 1,
+  "name": "My plugin",
+  "assembly": "MyPlugin.dll",
+  "hosts": [],
+  "events": ["library.added"],
+  "subtitles": null,
+  "metadata": null,
+  "settings": []
+}

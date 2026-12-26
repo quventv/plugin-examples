@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Quven Technologies S.R.L.",
+  "classifications": ["Quven", "Plugin"],
+  "identity": "Quven.Plugins.Template",
+  "name": "Quven plugin",
+  "shortName": "quven-plugin",
+  "description": "A plugin for Quven Server.",
+  "tags": { "language": "C#", "type": "project" },
+  "sourceName": "MyPlugin",
+  "preferNameDirectory": true,
+  "symbols": {
+    "handle": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "Your author handle on quven.tv: lower-case letters and digits, at least three.",
+      "defaultValue": "authorhandle",
+      "replaces": "authorhandle"
+    },
+    "slug": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "keyPart",
+      "replaces": "pluginslug"
+    }
+  },
+  "forms": {
+    "keyPart": { "identifier": "chain", "steps": ["lowerCase", "dashed", "trimmed"] },
+    "lowerCase": { "identifier": "lowerCaseInvariant" },
+    "dashed": { "identifier": "replace", "pattern": "[^a-z0-9]+", "replacement": "-" },
+    "trimmed": { "identifier": "replace", "pattern": "^-|-$", "replacement": "" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "Quven.Plugins.Sdk": {
+        "type": "Direct",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "contentHash": "NWg/VCuLDJBoe5j23v0lCFwphJHR+AXAliLRa/iIn/pwYXkNYQ4Y2DLw0sd+pyFvNq50gsnbjd+/4qUFPzyu0g=="
+      }
+    }
+  }
+}

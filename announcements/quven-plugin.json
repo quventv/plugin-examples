@@ -1,0 +1,43 @@
+{
+  "key": "example-announcements",
+  "version": "1.0.0",
+  "author": "example",
+  "protocol": 1,
+  "name": "Webhook and Discord announcements",
+  "assembly": "Announcements.dll",
+  "hosts": ["discord.com"],
+  "events": ["playback.started", "playback.ended", "playback.watched", "library.added"],
+  "subtitles": null,
+  "metadata": null,
+  "settings": [
+    {
+      "type": "address",
+      "key": "webhook-url",
+      "label": { "en": "Webhook address", "it": "Indirizzo del webhook" },
+      "help": {
+        "en": "Every event is sent to this address as JSON.",
+        "it": "Ogni evento viene inviato a questo indirizzo in formato JSON."
+      }
+    },
+    {
+      "type": "secret",
+      "key": "discord-webhook",
+      "label": { "en": "Discord webhook address", "it": "Indirizzo del webhook di Discord" },
+      "help": {
+        "en": "Create it in the channel settings, under Integrations.",
+        "it": "Si crea nelle impostazioni del canale, alla voce Integrazioni."
+      },
+      "maxLength": 400
+    },
+    {
+      "type": "boolean",
+      "key": "announce-watched",
+      "label": { "en": "Announce finished titles", "it": "Annuncia i titoli visti fino alla fine" },
+      "help": {
+        "en": "Everybody in the channel can read what the chosen profiles have watched.",
+        "it": "Chiunque legga il canale può sapere che cosa hanno visto i profili scelti."
+      },
+      "default": false
+    }
+  ]
+}

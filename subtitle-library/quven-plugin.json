@@ -1,0 +1,23 @@
+{
+  "key": "example-subtitle-library",
+  "version": "1.0.0",
+  "author": "example",
+  "protocol": 1,
+  "name": "Your own subtitle library",
+  "assembly": "SubtitleLibrary.dll",
+  "hosts": [],
+  "events": [],
+  "subtitles": { "name": "Own library" },
+  "metadata": null,
+  "settings": [
+    {
+      "type": "address",
+      "key": "library-url",
+      "label": { "en": "Library address", "it": "Indirizzo della raccolta" },
+      "help": {
+        "en": "The folder of your web server that holds index.json and the subtitle files.",
+        "it": "La cartella del tuo server web che contiene index.json e i file dei sottotitoli."
+      }
+    }
+  ]
+}

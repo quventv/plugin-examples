@@ -1,0 +1,3 @@
+# Unused usings are not reported in the samples.
+[*.cs]
+dotnet_diagnostic.IDE0005.severity = none

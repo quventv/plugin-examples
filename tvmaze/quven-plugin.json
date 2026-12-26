@@ -1,0 +1,13 @@
+{
+  "key": "example-tvmaze",
+  "version": "1.0.0",
+  "author": "example",
+  "protocol": 1,
+  "name": "TVmaze series",
+  "assembly": "TvMaze.dll",
+  "hosts": ["api.tvmaze.com", "static.tvmaze.com"],
+  "events": [],
+  "subtitles": null,
+  "metadata": { "name": "TVmaze", "kinds": ["series"] },
+  "settings": []
+}
