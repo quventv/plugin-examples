@@ -31,7 +31,7 @@ or start programs, so the plugin asks the server for web requests and for storag
 
 ## Get started
 
-| You need | |
+| | |
 |---|---|
 | To build | The .NET 11 SDK |
 | To run | Quven Server 1.6.3 or later on Windows 10 version 1809 or later (x64), Linux (x64 or ARM64) or a Mac with Apple silicon |
