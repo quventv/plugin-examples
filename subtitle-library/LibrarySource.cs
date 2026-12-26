@@ -59,11 +59,14 @@ public sealed class LibrarySource(HttpClient http, IPluginSettings<LibrarySettin
             ? new Uri(address.GetLeftPart(UriPartial.Path).TrimEnd('/') + "/")
             : null;
 
-    // An entry without its file or language is passed over.
+    // Passed over: no language, or no file of its own.
     private async Task<List<IndexedFile>> IndexAsync(Uri folder, CancellationToken cancellationToken)
     {
         var index = await http.GetFromJsonAsync<List<IndexedFile>>(new Uri(folder, "index.json"), cancellationToken).ConfigureAwait(false);
-        return [.. (index ?? []).Where(static file => file is { File: not null, Language: not null })];
+        return
+        [
+            .. (index ?? []).Where(static file => file is { File: { Length: > 0 } and not ("." or ".."), Language: not null }),
+        ];
     }
 
     private sealed record IndexedFile(string File, string Language, string? ImdbId, int? Season, int? Episode);

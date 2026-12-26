@@ -85,9 +85,14 @@ public sealed partial class TvMazeSource(HttpClient http) : IMetadataSource
     private static string? Synopsis(Show show) =>
         PlainText(show.Summary) is { } summary ? $"{summary}\n\nTVmaze, CC BY-SA: {show.Url}" : null;
 
-    // The summaries of TVmaze are HTML.
+    // The summaries of TVmaze are HTML; a paragraph ends its line.
     private static string? PlainText(string? html) =>
-        html is null || WebUtility.HtmlDecode(Tag.Replace(html, string.Empty)).Trim() is not { Length: > 0 } text ? null : text;
+        html is null || WebUtility.HtmlDecode(Tag.Replace(LineEnd.Replace(html, "\n"), string.Empty)).Trim() is not { Length: > 0 } text
+            ? null
+            : text;
+
+    [GeneratedRegex(@"</p>\s*|<br\s*/?>", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase, 1000)]
+    private static partial Regex LineEnd { get; }
 
     [GeneratedRegex("<[^<>]*>", RegexOptions.CultureInvariant, 1000)]
     private static partial Regex Tag { get; }

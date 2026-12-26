@@ -1,5 +1,6 @@
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.Logging;
 using Quven.Plugins;
 
 namespace Announcements;
@@ -7,7 +8,9 @@ namespace Announcements;
 /// <summary>Posts a message in a Discord channel for a new title, and for a finished one where asked.</summary>
 /// <param name="http">The client of the plugin.</param>
 /// <param name="settings">The settings in force.</param>
-public sealed class DiscordAnnouncer(HttpClient http, IPluginSettings<AnnouncementSettings> settings)
+/// <param name="logger">The logger, whose lines stay on the server.</param>
+public sealed partial class DiscordAnnouncer(
+    HttpClient http, IPluginSettings<AnnouncementSettings> settings, ILogger<DiscordAnnouncer> logger)
     : IPluginEventHandler<TitleAdded>, IPluginEventHandler<TitleWatched>
 {
     // The one host the manifest declares.
@@ -31,9 +34,15 @@ public sealed class DiscordAnnouncer(HttpClient http, IPluginSettings<Announceme
 
     private async Task PostAsync(string said, CancellationToken cancellationToken)
     {
-        if (settings.Current.DiscordWebhook is not { IsAbsoluteUri: true } webhook
-            || !webhook.AbsoluteUri.StartsWith(Webhooks, StringComparison.Ordinal))
+        if (settings.Current.DiscordWebhook is not { IsAbsoluteUri: true } webhook)
         {
+            return;
+        }
+
+        if (!webhook.AbsoluteUri.StartsWith(Webhooks, StringComparison.Ordinal))
+        {
+            // The address is a secret: only what one begins with.
+            NotAWebhook(logger, Webhooks);
             return;
         }
 
@@ -41,6 +50,9 @@ public sealed class DiscordAnnouncer(HttpClient http, IPluginSettings<Announceme
             .ConfigureAwait(false);
         answer.EnsureSuccessStatusCode();
     }
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Nothing was announced: a Discord webhook starts with {Start}.")]
+    private static partial void NotAWebhook(ILogger logger, string start);
 
     private static string NameOf(EventTitle title) => title switch
     {
