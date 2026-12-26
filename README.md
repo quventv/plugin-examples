@@ -159,7 +159,8 @@ access, reviews it and signs each version it approves, under the
 
 ## Help and licence
 
-Questions and problems go to [quven.tv/support](https://quven.tv/support).
+The [guide for developers](https://quven.tv/developers/docs) describes the SDK, the manifest and the tool. Questions and
+problems go to [quven.tv/support](https://quven.tv/support).
 
 The library, the tool, the template and these examples are licensed to write, build, check and distribute plugins for
 Quven, under any licence you choose for your own code ([LICENSE.txt](LICENSE.txt)). No right is granted to the Quven
