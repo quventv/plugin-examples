@@ -37,7 +37,7 @@ public sealed partial class TvMazeSource(HttpClient http) : IMetadataSource
                     Id = show.Id.ToString(CultureInfo.InvariantCulture),
                     Title = show.Name,
                     Year = show.Premiered?.Year,
-                    Overview = PlainText(show.Summary),
+                    Overview = Synopsis(show),
                     PosterUrl = show.Image?.Medium,
                     ImdbId = show.Externals?.Imdb,
                     TvdbId = show.Externals?.Thetvdb,
@@ -71,7 +71,7 @@ public sealed partial class TvMazeSource(HttpClient http) : IMetadataSource
             Title = show.Name,
             Year = show.Premiered?.Year,
             ReleaseDate = show.Premiered,
-            Overview = PlainText(show.Summary) is { } summary ? $"{summary}\n\nTVmaze, CC BY-SA: {show.Url}" : null,
+            Overview = Synopsis(show),
             PosterUrl = show.Image?.Original,
             ImdbId = show.Externals?.Imdb,
             TvdbId = show.Externals?.Thetvdb,
@@ -80,6 +80,10 @@ public sealed partial class TvMazeSource(HttpClient http) : IMetadataSource
             Rating = show.Rating?.Average,
         };
     }
+
+    // CC BY-SA: a synopsis is never shown without its source.
+    private static string? Synopsis(Show show) =>
+        PlainText(show.Summary) is { } summary ? $"{summary}\n\nTVmaze, CC BY-SA: {show.Url}" : null;
 
     // The summaries of TVmaze are HTML.
     private static string? PlainText(string? html) =>

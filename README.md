@@ -26,7 +26,7 @@ or start programs, so the plugin asks the server for web requests and for storag
 |---|---|---|
 | [`template`](template) | Writes a log line for each title added to a library | `library.added` |
 | [`announcements`](announcements) | Sends every event to a web address as JSON and announces new titles in a Discord channel | Four events, `discord.com`, three settings |
-| [`tvmaze`](tvmaze) | Offers series information from TVmaze for a title matched by hand, and credits TVmaze (CC BY-SA) in the synopsis it saves | An information source, `api.tvmaze.com`, `static.tvmaze.com` |
+| [`tvmaze`](tvmaze) | Offers series information from TVmaze for a title matched by hand, and credits TVmaze (CC BY-SA) in each synopsis | An information source, `api.tvmaze.com`, `static.tvmaze.com` |
 | [`subtitle-library`](subtitle-library) | Offers the subtitles that an administrator publishes on a web server of their own | A subtitle source, one address setting |
 
 ## Get started
