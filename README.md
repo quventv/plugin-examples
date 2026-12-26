@@ -26,7 +26,7 @@ or start programs, so the plugin asks the server for web requests and for storag
 |---|---|---|
 | [`template`](template) | Writes a log line for each title added to a library | `library.added` |
 | [`announcements`](announcements) | Sends every event to a web address as JSON and announces new titles in a Discord channel | Four events, `discord.com`, three settings |
-| [`tvmaze`](tvmaze) | Offers series information from TVmaze for a title matched by hand, and credits TVmaze (CC BY-SA) in the synopsis | An information source, `api.tvmaze.com`, `static.tvmaze.com` |
+| [`tvmaze`](tvmaze) | Offers series information from TVmaze for a title matched by hand, and credits TVmaze (CC BY-SA) in the synopsis it saves | An information source, `api.tvmaze.com`, `static.tvmaze.com` |
 | [`subtitle-library`](subtitle-library) | Offers the subtitles that an administrator publishes on a web server of their own | A subtitle source, one address setting |
 
 ## Get started
@@ -34,7 +34,7 @@ or start programs, so the plugin asks the server for web requests and for storag
 | | |
 |---|---|
 | To build | The .NET 11 SDK |
-| To run | Quven Server 1.6.3 or later on Windows 10 version 1809 or later (x64), Linux (x64 or ARM64) or a Mac with Apple silicon |
+| To run | Quven Server 1.6.3 or later on Windows 10 version 1809 or later (x64), Linux 5.13 or later with Landlock (x64 or ARM64) or a Mac with Apple silicon |
 
 ### 1. Install the tool
 
